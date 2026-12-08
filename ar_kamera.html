@@ -183,6 +183,9 @@
 </head>
 <body>
 
+  <!-- Bacaan debug: buka ?debug=1 -->
+  <div id="dbgBadge" style="display:none;position:fixed;left:8px;bottom:8px;z-index:99999;background:rgba(0,0,0,0.85);color:#4ade80;font:11px/1.4 monospace;padding:5px 8px;border-radius:6px;pointer-events:none;max-width:calc(100% - 16px);white-space:pre-line;">—</div>
+
   <div id="fileWarnBanner">
     <div style="font-size: 40px;">📷</div>
     <h2 style="margin: 0; font-size: 20px;">Kamera WebAR Memerlukan Pelayan Tempatan (HTTP/HTTPS)</h2>
@@ -631,6 +634,69 @@
 
     // Trigger initial render for UI
     PhysicsLab.updateAll();
+
+    // ---- Saiz AR: isi skrin (cover) tanpa herot — nisbah sumber 4:3 dikekalkan ----
+    (function fitArCover() {
+      const AR = 640 / 480;
+      const fit = () => {
+        const vw = window.innerWidth, vh = window.innerHeight;
+        let w, h;
+        if (vw / vh > AR) { w = vw; h = vw / AR; } else { h = vh; w = vh * AR; }
+        w = Math.round(w); h = Math.round(h);
+
+        const sceneEl = document.querySelector("a-scene");
+        const r = sceneEl && sceneEl.renderer;
+        if (r) {
+          if (r.setPixelRatio) r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+          try { r.setSize(w, h, true); } catch (e) { /* renderer belum sedia */ }
+          const cv = r.domElement;
+          if (cv) {
+            cv.style.position = "fixed";
+            cv.style.left = "50%";
+            cv.style.top = "50%";
+            cv.style.transform = "translate(-50%, -50%)";
+            cv.style.width = w + "px";
+            cv.style.height = h + "px";
+          }
+        }
+        document.querySelectorAll("video").forEach((v) => {
+          v.style.position = "fixed";
+          v.style.left = "50%";
+          v.style.top = "50%";
+          v.style.transform = "translate(-50%, -50%)";
+          v.style.width = w + "px";
+          v.style.height = h + "px";
+          v.style.objectFit = "cover";
+        });
+      };
+
+      const sceneEl = document.querySelector("a-scene");
+      const run = () => { fit(); setTimeout(fit, 400); setTimeout(fit, 1200); };
+      if (sceneEl && sceneEl.hasLoaded) run();
+      else if (sceneEl) sceneEl.addEventListener("loaded", run);
+      window.addEventListener("resize", () => setTimeout(fit, 120));
+      window.addEventListener("orientationchange", run);
+    })();
+
+    // ---- Bacaan debug: buka ?debug=1 ----
+    if (location.search.indexOf("debug") >= 0) {
+      const dbg = document.getElementById("dbgBadge");
+      const rect = (el) => el ? Math.round(el.getBoundingClientRect().width) + "×" + Math.round(el.getBoundingClientRect().height) : "—";
+      const upd = () => {
+        const btn = document.querySelector(".btn-primary");
+        const cs = btn ? getComputedStyle(btn) : null;
+        const v = document.querySelector("video");
+        const c = document.querySelector("canvas.a-canvas");
+        dbg.style.display = "block";
+        dbg.textContent =
+          `${window.innerWidth}×${window.innerHeight} dpr=${(window.devicePixelRatio || 1).toFixed(2)} ` +
+          `${window.innerHeight > window.innerWidth ? "P" : "L"} coarse=${window.matchMedia("(pointer: coarse)").matches}\n` +
+          `btn-h=${cs ? cs.height : "—"} font=${cs ? cs.fontSize : "—"}\n` +
+          `video=${rect(v)}  canvas=${rect(c)}`;
+      };
+      upd();
+      setInterval(upd, 1200);
+    }
   </script>
 </body>
 </html>
