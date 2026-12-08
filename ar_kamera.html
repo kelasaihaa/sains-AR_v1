@@ -161,23 +161,23 @@
       #gestureHint { display: none; }
     }
 
-    /* ---- TABLET POTRET (Honor Pad 9, iPad): butang mesti dibesarkan ---- */
-    @media (min-width: 561px) and (max-width: 1100px) and (orientation: portrait) {
+    /* ---- TABLET / PERANTI SENTUH DALAM POTRET (tiada had lebar atas) ---- */
+    @media (orientation: portrait) and (min-width: 500px) {
       .hud-top { top: 12px; left: 12px; right: 12px; gap: 8px; }
-      .pill { padding: 9px 14px; font-size: 14px; }
-      .btn-sm { min-height: 48px; padding: 9px 12px; font-size: 14px; }
+      .pill { padding: 9px 14px; font-size: clamp(13px, 1.8vw, 17px); }
+      .btn-sm { min-height: clamp(44px, 6vw, 64px); padding: 9px 12px; font-size: clamp(13px, 1.8vw, 17px); }
       .hud-bottom { left: 12px; right: 12px; padding: 12px 14px calc(14px + env(safe-area-inset-bottom, 0px)); }
-      .btn-primary { min-height: 58px; font-size: 17px; }
-      .btn-preset { min-height: 52px; font-size: 14px; }
+      .btn-primary { min-height: clamp(48px, 7vw, 72px); font-size: clamp(15px, 2.1vw, 21px); }
+      .btn-preset { min-height: clamp(44px, 6vw, 64px); font-size: clamp(13px, 1.8vw, 18px); }
       .metric-box { padding: 6px 9px; }
-      .metric-val { font-size: 17px; }
-      .metric-lbl { font-size: 12px; }
-      .topic-bar { font-size: 13px; }
-      .slider-row { font-size: 13px; }
-      .reticle-box { width: 260px; height: 260px; }
-      .reticle-hint { font-size: 14px; padding: 9px 16px; }
+      .metric-val { font-size: clamp(15px, 2vw, 20px); }
+      .metric-lbl { font-size: clamp(11px, 1.5vw, 15px); }
+      .topic-bar { font-size: clamp(12px, 1.6vw, 16px); }
+      .slider-row { font-size: clamp(12px, 1.6vw, 16px); }
+      .reticle-box { width: clamp(240px, 32vw, 360px); height: clamp(240px, 32vw, 360px); }
+      .reticle-hint { font-size: clamp(12px, 1.7vw, 16px); padding: 9px 16px; }
       .rc-tl, .rc-tr, .rc-bl, .rc-br { width: 42px; height: 42px; }
-      #gestureHint { font-size: 12px; }
+      #gestureHint { font-size: clamp(11px, 1.4vw, 14px); }
     }
   </style>
 </head>
