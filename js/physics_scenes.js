@@ -2413,7 +2413,7 @@
           t4.trackRoot.scale.y = hScale;
           t4.peakLine.position.y = 0.075 + t4.yPeakL * hScale;
           if (t4.board && t4.board.mesh) {
-            t4.board.mesh.position.y = Math.max(1.12, 0.075 + t4.yPeakL * hScale + 0.50);
+            t4.board.mesh.position.y = Math.max(1.18, 0.075 + t4.yPeakL * hScale + 0.68);
           }
 
           const hSpan = t4.yPeakL - t4.yBaseL;

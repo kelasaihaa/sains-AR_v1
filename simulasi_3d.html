@@ -168,6 +168,26 @@
       .hud-bottom-dock { padding-top: 5px; }
       .slider-row { margin-top: 3px; }
     }
+
+    /* ---- TABLET POTRET (contoh: Honor Pad 9, iPad) ----
+       Skrin fizikal besar tetapi lebar CSS sederhana: butang mesti dibesarkan,
+       bukan diwarisi saiz desktop. */
+    @media (min-width: 561px) and (max-width: 1100px) and (orientation: portrait) {
+      .hud-top { padding: 10px 12px; }
+      .top-row { gap: 8px; }
+      .t-pill { padding: 10px 15px; font-size: 14px; }
+      .btn-sm { min-width: 48px; min-height: 48px; padding: 8px 12px; font-size: 15px; }
+      .pill { padding: 9px 14px; font-size: 14px; }
+      .btn-primary { min-height: 58px; min-width: 200px; padding: 15px 18px; font-size: 17px; }
+      .btn-preset { min-height: 52px; padding: 12px 14px; font-size: 14px; }
+      .metric-box { padding: 7px 9px; }
+      .metric-val { font-size: 17px; }
+      .metric-lbl { font-size: 12px; }
+      .slider-row { font-size: 14px; margin-top: 10px; }
+      .formula-strip { font-size: 13px; max-height: 58px; padding: 9px 11px; }
+      .hint-badge { font-size: 13px; padding: 6px 11px; }
+      .hud-bottom-dock { padding: 12px 14px calc(16px + env(safe-area-inset-bottom, 0px)); }
+    }
   </style>
 </head>
 <body>
@@ -263,20 +283,23 @@
     // Telefon sahaja: kamera lebih dekat supaya model penuhkan skrin.
     // Tablet dikekalkan pada jarak asal (skrin tinggi, model perlu ruang).
     const IS_PHONE = window.innerWidth < 600;
-    const HOME_ZOOM = IS_PHONE ? 2.12 : 2.62;
+    const IS_PORTRAIT = window.innerHeight > window.innerWidth;
+    const HOME_ZOOM = IS_PHONE ? 2.12 : (IS_PORTRAIT ? 2.34 : 2.62);
     let rotY = -6, rotX = 0, zoomZ = HOME_ZOOM;
     let pinchStartDist = 0, pinchStartZoom = HOME_ZOOM;
 
     function getTouchDist(t1, t2) { return Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY); }
     // Bingkai kamera berbeza mengikut topik: topik rata (T2) perlu sudut menurun
     let camY = 1.18, camPitch = -5;
+    // Pandangan 3/4 — bukan tepat di paksi, supaya objek nampak berisi
+    const CAM_X = 0.42, CAM_YAW = 8;
     const TOPIC_CAM = {
       2: { y: 1.58, pitch: -26 },
       4: { y: 1.05, pitch: -13 }
     };
     function applyZoom() {
-      camRig.setAttribute("position", `0 ${camY} ${zoomZ.toFixed(2)}`);
-      camRig.setAttribute("rotation", `${camPitch} 0 0`);
+      camRig.setAttribute("position", `${CAM_X} ${camY} ${zoomZ.toFixed(2)}`);
+      camRig.setAttribute("rotation", `${camPitch} ${CAM_YAW} 0`);
     }
     function resetCamera() {
       rotY = -6; rotX = 0; zoomZ = HOME_ZOOM;
